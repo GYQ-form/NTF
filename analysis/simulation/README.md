@@ -259,24 +259,17 @@ Provides two functions used internally by `simu_mixed_resolution.py`:
 - **`degrade_resolution(adata_slice, bin_factor)`** – Aggregates cells within a 2D spatial grid (grid size = `avg_cell_distance × bin_factor`) to simulate lower-resolution measurements.
 - **`create_mixed_resolution_dataset(adata_full, slice_interval_k, high_res_interval_m, bin_factor)`** – Assembles a mixed-resolution AnnData by combining degraded and original slices according to the specified intervals.
 
-## UniST benchmark 相关
+## UniST benchmark analyses
 
-- **`eval_scale_unist.py`** – scale test 四方法（NTF/SpatialZ/FEAST/UniST）集中重评估（统一 vs `layers['truth']` 口径、GT test 坐标、NTF 跳基因规则与 3D SSIM 实现）；产出 per-gene 指标与汇总 csv。
-- **`compute_serial_estimates.py`** – UniST 串行等效耗时（serial_estimate_s）：无竞争单 gap 成本模型 t(n)=2.5×n^0.708，n=flanking 细胞数；并行/分片调度污染的修正口径。
-- **`build_final_summary.py`** – 汇总 benchmark_long.csv 与多 sheet xlsx。
-- **`plot_r2t5_figures.R`** – Fig 2a/2d 更新版与各板块对比图（ggplot classic，svg，图例外置底部）。
-- **`render_fig2b.py`** – Fig 2b 六联 3D 定性渲染（noisy/GT/NTF/SpatialZ/FEAST/UniST × 3 基因）。
-- **`quick_start_check.py`** – UniST 环境+权重的官方 quick start 验收脚本。
+- **`eval_scale_unist.py`** – Centralized four-method (NTF/SpatialZ/FEAST/UniST) re-evaluation of the scale test using a common comparison against `layers['truth']`, ground-truth test coordinates, the NTF gene-skipping rule, and a shared 3D SSIM implementation; produces per-gene metrics and summary CSV files.
+- **`compute_serial_estimates.py`** – UniST serial-equivalent runtime (`serial_estimate_s`): an uncontended single-gap cost model, t(n)=2.5×n^0.708, where n is the number of flanking cells; corrects for distortion caused by parallel or sharded scheduling.
+- **`build_final_summary.py`** – Combines `benchmark_long.csv` into a multi-sheet Excel workbook.
+- **`plot_r2t5_figures.R`** – Updated Fig. 2a/2d and panel comparison plots (ggplot classic, SVG, legends placed at the bottom).
+- **`render_fig2b.py`** – Six-panel 3D qualitative rendering for Fig. 2b (noisy/GT/NTF/SpatialZ/FEAST/UniST × 3 genes).
+- **`quick_start_check.py`** – Acceptance script for the official UniST quick start, including its environment and weights.
 
-### UniST SVG scale test 评估
+### UniST SVG scale-test evaluation
 
-- **`run_svg_benchmark_scales_unist.py`** – 与 `run_svg_benchmark_scales.py` 完全相同的协议
-  （NTF 参考文件抽样 seed=42 10 万点、3D/2D k=15 对称 binary kNN、Top-20 Jaccard），
-  评估 UniST-fast（全 19 档）与 UniST-inr（10/20/30/40/50/100w 共 6 档，其余显式 NA）；
-  UniST 边界外推片 prediction 为零填充：3D 指标按 r2t5 集中评估口径保留，2D 逐切片显式记 NA；
-  脚本末尾自动做 paired 核查（NTF 10w/100w 同路径复算 vs allscales 结果，容差 0）。
-  需与 `run_svg_benchmark.py` 同目录（import 其读者/抽样/构图/Moran's I 实现）。
-- **`build_summary_with_unist.py`** – 合并三方法既有结果与 UniST 行为五方法 Excel
-  （不动原 xlsx；UniST sheet 多一列 `n_boundary_slices_skipped`），并输出合并长表 csv。
-- **`plot_svg_scale_five_methods.R`** – 五方法 2×2 折线图（ggplot classic，svg+png，
-  UniST-inr/fast 配色 #D95F02/#F4A582，NA 档不画点）。
+- **`run_svg_benchmark_scales_unist.py`** – Uses exactly the same protocol as `run_svg_benchmark_scales.py` (100,000 points sampled from the NTF reference file with seed 42; symmetric binary 3D/2D kNN graphs with k=15; Top-20 Jaccard). It evaluates UniST-fast at all 19 scales and UniST-inr at six scales (10/20/30/40/50/100w), with the remaining scales explicitly recorded as NA. UniST predictions on boundary-extrapolation slices are zero-filled: 3D metrics are retained according to the centralized r2t5 evaluation protocol, while 2D metrics for those slices are explicitly recorded as NA. The script ends with a paired check (recomputing NTF 10w/100w from the same paths against the all-scale results with zero tolerance). It must be in the same directory as `run_svg_benchmark.py` because it imports that script's readers, sampler, graph construction, and Moran's I implementation.
+- **`build_summary_with_unist.py`** – Merges the existing three-method results with UniST into a five-method Excel workbook (leaving the original workbook unchanged; the UniST sheet adds an `n_boundary_slices_skipped` column) and writes a combined long-format CSV.
+- **`plot_svg_scale_five_methods.R`** – Five-method 2×2 line plots (ggplot classic, SVG+PNG; UniST-inr/fast colors #D95F02/#F4A582; scales with NA are not plotted).

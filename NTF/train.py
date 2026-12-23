@@ -56,7 +56,7 @@ def train(
 
     optimizer = torch.optim.Adam(
         model.parameters(), lr=args.learning_rate, betas=(0.9, 0.99),
-        eps=1e-15, weight_decay=getattr(args, 'weight_decay', 1e-2)
+        eps=1e-15, weight_decay=getattr(args, 'weight_decay', 0.0)
     )
 
     scheduler = optim.lr_scheduler.MultiStepLR(

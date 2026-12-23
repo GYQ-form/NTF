@@ -80,6 +80,16 @@ output = sample_points(model.inr, xyz_scaled)
 expression = output["expression"]  # shape: [N, n_genes]
 ```
 
+When the dropout network is enabled, `sample_points` uses `output_mode="detection_weighted"` by default, multiplying the raw expression by `1 - dropout_prob`. This retains continuous expression estimates instead of discarding predictions with a hard threshold. The raw field and the original hard-mask behavior remain available:
+
+```python
+raw = sample_points(model.inr, xyz_scaled, output_mode="raw")["expression"]
+masked = sample_points(model.inr, xyz_scaled, output_mode="mask")["expression"]
+# Default: output["expression"] = raw * (1 - output["dropout_prob"])
+```
+
+If dropout is disabled with `--no_dropout`, all output modes return the unweighted expression. To reproduce the paper release's inference behavior, explicitly select `output_mode="mask"`.
+
 ### Optional cell-type annotation (`--cat_keys`)
 
 If `--cat_keys` is provided during training (e.g. `--cat_keys cell_type leiden`), NTF builds a label annotator on the training coordinates. The annotator is attached to the trained model (`model.inr.annotator`), saved to `output_dir/label_annotator.pkl`, and `sample_points()` then returns an additional `output["labels"]` dict mapping each categorical key to the predicted labels for the query coordinates:
@@ -101,6 +111,7 @@ labels = output["labels"]["cell_type"]  # predicted label per query point
 | `--n_iter` | 20000 | Total training iterations |
 | `--batch_size` | 8192 | Batch size |
 | `--learning_rate` | 1e-4 | Learning rate |
+| `--weight_decay` | 0 | Coupled Adam L2 weight decay; 0 disables it (recommended default) |
 | `--width` | 64 | MLP layer width |
 | `--depth` | 1 | MLP depth |
 | `--no_dropout` |  | Disable dropout prediction network (Only used with dense data) |

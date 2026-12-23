@@ -1,11 +1,11 @@
 #!/bin/bash
-# UniST gene_count 集中重评估 + SVG 保守性评估驱动脚本
-# 协议与 gene_count_benchmark 三方法（NTF/SpatialZ/FEAST）完全一致：
-#   1) central_eval.py：vs layers['truth'] 的 per-gene pearson/spearman/rmse + 3D SSIM，
-#      并写出标准化 eval_input.h5ad；
-#   2) eval_svg_conservation_sim.py：100k 抽样、3D kNN(k=15)、Moran's I + TopK SVG overlap，
-#      输出到 revision/experiment/gene_count_benchmark/svg/unist_{inr,fast}/{g}gene/。
-# 用法: bash run_unist_gene_count_eval.sh [mode g ...]   # 缺省跑全部 9 个 (mode,tier) 组合
+# Driver for centralized UniST gene-count re-evaluation and SVG conservation evaluation.
+# Uses exactly the same protocol as the three-method gene_count_benchmark (NTF/SpatialZ/FEAST):
+#   1) central_eval.py: per-gene Pearson/Spearman/RMSE against layers['truth'] plus 3D SSIM,
+#      and writes a standardized eval_input.h5ad;
+#   2) eval_svg_conservation_sim.py: 100k sampling, 3D kNN (k=15), Moran's I, and Top-K SVG overlap,
+#      with output under revision/experiment/gene_count_benchmark/svg/unist_{inr,fast}/{g}gene/.
+# Usage: bash run_unist_gene_count_eval.sh [mode g ...]   # Runs all 9 (mode, tier) combinations by default.
 BASE=/home/gongyuqiao/ur_annotation/NTF/mytrain
 EXP=$BASE/revision/experiment/gene_count_benchmark
 DATA=$BASE/data/simulation/gene_count_test

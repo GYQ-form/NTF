@@ -2,7 +2,7 @@
 # Run NTF on the 5 CRC1 benchmark scenarios.
 # Final config for this dataset (see experiment/cycif_crc1_benchmark README):
 #   --single_precision  (fp16 mixed precision yields constant predictions here)
-#   --weight_decay 0    (default Adam wd=1e-2 collapses the field to a coarse blob)
+#   --weight_decay 0    (kept explicit for reproducibility; the current default is 0)
 #   --no_dropout        (zero fraction of all 24 markers is 0.0000)
 # Usage: bash run_ntf_cycif.sh <n_iter> [scenarios...]
 # Env overrides: GPU (default 6), H5AD, RES_BASE, EXP — e.g. the v2 (MAPS-aligned

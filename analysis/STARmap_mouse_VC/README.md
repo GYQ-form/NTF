@@ -36,10 +36,10 @@ senario1 (split column `group`, test = slice_2,4,6) and senario2 (`group2`, test
 CUDA_VISIBLE_DEVICES=7 python scripts/train_and_eval.py \
     -i mytrain/data/mouse_VC/processed/mouseVC_5gene.h5ad \
     -o mytrain/res/mouseVC/mouseVC_5gene/<scenario> \
-    --slice_id slice_id --split_mode label --split_column <split列> \
+    --slice_id slice_id --split_mode label --split_column <split_column> \
     --train_label train --test_label test \
     --cat_keys leiden --no_dropout
-# <scenario>/<split列>: senario1/group, senario2/group2, senario3/group4, head/head, tail/tail
+# <scenario>/<split_column>: senario1/group, senario2/group2, senario3/group4, head/head, tail/tail
 
 # 2) SpatialZ rerun with real label transfer (conda env spatialz, GPU 6)
 cd /home/gongyuqiao/ur_annotation/SpatialZ

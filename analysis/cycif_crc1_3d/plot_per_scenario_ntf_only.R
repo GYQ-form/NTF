@@ -4,7 +4,7 @@
 # SVG Jaccard@20) / Niche typing (ARI + NMI), three purple shades, adaptive
 # y-axis upper limit. Mirrors deep_starmap_benchmark/v3/refine/plot_per_scenario.R
 # section 4 (NTF-only scenarios). Base svg device (no svglite in monocle3-r).
-# 运行: 在 experiment/cycif_crc1_benchmark/v2/ 目录下
+# Run from the experiment/cycif_crc1_benchmark/v2/ directory:
 #   Rscript refine/plot_per_scenario_ntf_only.R
 library(readxl)
 library(tidyverse)

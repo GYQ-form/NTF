@@ -41,6 +41,7 @@ All scripts accept the following common arguments (defined in `NTF.config.add_sh
 | `--n_epochs` | `None` | Alternative to `--n_iter`; overrides it when set |
 | `--batch_size` | 8192 | Mini-batch size |
 | `--learning_rate` | 1e-4 | Learning rate |
+| `--weight_decay` | 0 | Coupled Adam L2 weight decay; 0 disables it |
 | `--milestones` | `0.5 0.7 0.9` | LR scheduler milestones (as fractions of `n_iter`) |
 | `--gamma` | 0.5 | LR decay factor at each milestone |
 

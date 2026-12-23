@@ -34,7 +34,7 @@ def add_shared_args(description="NTF Model Training"):
     train_group.add_argument('--n_iter', type=int, default=20000, help='Total training iterations.')
     train_group.add_argument('--batch_size', type=int, default=8192, help='Batch size for training.')
     train_group.add_argument('--learning_rate', type=float, default=1e-4, help='Learning rate.')
-    train_group.add_argument('--weight_decay', type=float, default=1e-2, help='Adam weight decay (L2, coupled).')
+    train_group.add_argument('--weight_decay', type=float, default=0.0, help='Adam weight decay (L2, coupled); 0 disables it.')
     train_group.add_argument('--milestones', type=float, nargs='+', default=[0.5, 0.7, 0.9], help='LR scheduler milestones (as fractions of n_iter).')
     train_group.add_argument('--gamma', type=float, default=0.5, help='LR decay factor.')
 

@@ -5,12 +5,19 @@ def sample_points(
     model: GeneINR,
     xyz: torch.Tensor,
     batch_size: int = 4096,
-) -> torch.Tensor:
-    """
-    Sample gene expression at given 3D coordinates, considering dropout prediction.
-    If the model carries a KNN label annotator (via --cat_keys), categorical labels are predicted as well.
+    output_mode: str = "detection_weighted",
+) -> dict:
+    """Sample gene expression and optional categorical labels at 3D coordinates.
+
+    ``output_mode`` selects the expression returned when dropout is enabled:
+    ``"detection_weighted"`` (default) multiplies expression by 1 - dropout probability,
+    ``"mask"`` applies a hard threshold at dropout probability 0.5, and
+    ``"raw"`` returns softplus expression without masking or weighting.
+    If dropout is disabled, all modes return the unweighted expression.
     """
     model.eval()
+    if output_mode not in {"mask", "raw", "detection_weighted"}:
+        raise ValueError(f"Unknown output_mode: {output_mode}")
     shape = xyz.shape[:-1]
     xyz_flat = xyz.view(-1, 3)
 
@@ -39,17 +46,16 @@ def sample_points(
                 dropout_prob = torch.sigmoid(dropout_logits)
                 dropout_probs_tensor[s] = dropout_prob
 
-                # 4. Apply dropout where probability exceeds threshold
-                dropout_mask = dropout_prob < 0.5  # 0.5 is an empirical threshold, adjust as needed
-
-                # 5. Apply mask
-                v_batch = v_pred * dropout_mask
+                if output_mode == "mask":
+                    v_batch = v_pred * (dropout_prob < 0.5)
+                elif output_mode == "detection_weighted":
+                    v_batch = v_pred * (1.0 - dropout_prob)
+                else:
+                    v_batch = v_pred
             else:
                 v_batch = v_pred
-            # --- End Inference Logic ---
 
             v[s] = v_batch
-            # v[s] = v_pred
 
         output = {"expression": v.view(*shape, model.n_genes)}
         if dropout_probs_tensor is not None:
