@@ -11,7 +11,7 @@ with open("requirements.txt", "r", encoding="utf-8") as f:
 
 setup(
     name="ntf",
-    version="0.2.0",
+    version="0.2.1",
     author="Yuqiao Gong",
     author_email="gyq123@sjtu.edu.cn",
     description="Neural Transcriptomic Field (NTF) for 3D spatial omics reconstruction.",
